@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pizza House — Menyu</title>
+<meta name="description" content="Pizza House menyusi: pizza, burger, shaurma va salatlar. Buyurtma: +998 91 545 26 30">
+<meta name="theme-color" content="#0b0807">
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0807;--card:#171110;--line:#ffffff17;--red:#e50914;--gold:#ffb547;--text:#fff;--mut:#b9aca6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:110px;overflow-x:hidden}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+h1,h2,.logo b{font-family:Unbounded,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{width:46px;height:46px;border-radius:50%}
+.logo b{font-size:15px;line-height:1.15;display:block}.logo b i{font-style:normal;color:var(--red);display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#ff2a2a,#b80000);padding:13px 20px;border-radius:14px;font-weight:800;box-shadow:0 10px 30px #e5091450;position:relative;overflow:hidden;transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40px;left:-60px;background:#fff5;transform:skewX(-20deg);animation:shine 3.5s infinite}
+.btn.ghost{background:#ffffff0d;border:1px solid var(--line);box-shadow:none}
+.hero{position:relative;overflow:clip;grid-template-columns:minmax(0,1fr);display:grid;gap:24px;align-items:center;padding:24px 0 40px;text-align:center}
+.hero::before{content:"";position:absolute;inset:-20% -30%;background:radial-gradient(circle at 60% 40%,#8a10102e,transparent 55%);pointer-events:none}
+h1{font-size:clamp(30px,8.5vw,56px);line-height:1.15;animation:up .8s both}
+h1 span{color:var(--red);display:block}
+.hero p{color:var(--mut);margin:16px 0 24px;animation:up .8s .15s both}
+.acts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:up .8s .3s both}
+.stage{position:relative;width:min(84vw,430px);aspect-ratio:1;margin:auto;animation:pop 1s both}
+.stage>img{width:100%;height:100%;border-radius:50%;animation:spin 40s linear infinite;box-shadow:0 30px 80px #000,0 0 90px #e5091445}
+.steam{position:absolute;bottom:58%;width:60px;height:120px;border-radius:50%;background:#fff;filter:blur(30px);opacity:0;animation:steam 5s infinite}
+.float{position:absolute;font-size:30px;animation:float 4s ease-in-out infinite}
+nav{position:sticky;top:0;z-index:5;background:#0b0807e8;backdrop-filter:blur(12px);border-block:1px solid var(--line)}
+nav div{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:1100px;margin:auto;scrollbar-width:none}
+nav a{white-space:nowrap;padding:10px 16px;border-radius:30px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;transition:.3s}
+nav a.on{background:var(--red);border-color:var(--red);box-shadow:0 6px 20px #e5091466}
+section{padding-top:48px;scroll-margin-top:54px}
+h2{text-align:center;font-size:24px;display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:22px}
+h2::before,h2::after{content:"";width:40px;height:2px;background:linear-gradient(90deg,transparent,var(--red))}
+h2::after{transform:scaleX(-1)}
+h3{font-size:14px;color:var(--gold);letter-spacing:.04em;margin:22px 0 12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{background:linear-gradient(160deg,#221815,#120d0c);border:1px solid var(--line);border-radius:20px;overflow:hidden;opacity:0;transform:translateY(40px) scale(.96);transition:opacity .6s,transform .6s,border-color .3s}
+.card.show{opacity:1;transform:none}
+.card:hover{border-color:#e50914aa}
+.ph{overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.card:hover .ph img{transform:scale(1.08)}
+.row{display:flex;min-height:208px}
+.row .ph{width:36%;flex:none}.row .ph img{position:absolute;inset:0}
+.row .body{flex:1;padding:14px;min-width:0}
+.name{font-weight:800;font-size:17px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0;background:#0007;border-radius:12px;padding:4px}
+.sizes button{padding:8px 0;border-radius:9px;font-size:11px;font-weight:800;color:var(--mut);transition:.25s}
+.sizes button.on{background:var(--red);color:#fff}
+.buy{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+.price{font-weight:800;font-size:19px;color:var(--gold);white-space:nowrap}.price small{font-size:11px;color:var(--mut)}
+.price.bump{animation:bump .35s}
+.add{width:42px;height:42px;flex:none;border-radius:13px;background:var(--red);font-size:24px;transition:.25s}
+.add:active{transform:scale(.85) rotate(90deg)}
+.add.done{background:#1c9b4b}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+.tiles .ph{aspect-ratio:1}.tiles .body{padding:12px}.tiles .name{font-size:15px;min-height:40px}.tiles .price{font-size:16px}.tiles .add{width:36px;height:36px}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mut)}
+footer .acts{margin:18px 0}
+#bar{position:fixed;z-index:8;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:flex;justify-content:space-between;transform:translateY(160%);transition:transform .4s cubic-bezier(.2,1.4,.4,1)}
+#bar.show{transform:none}
+dialog{margin:auto auto 0;width:min(100%,520px);max-width:100%;max-height:85dvh;border:1px solid var(--line);border-radius:24px 24px 0 0;background:#171110;color:#fff;padding:20px}
+dialog[open]{animation:sheet .35s}
+dialog::backdrop{background:#000b}
+.li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.li span{flex:1}.li button{width:30px;height:30px;border-radius:9px;background:#ffffff14}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin:16px 0}
+dialog .btn{width:100%;margin-top:10px}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-90deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-18px) rotate(20deg)}}
+@keyframes steam{30%{opacity:.14}100%{transform:translateY(-110px) scale(1.5);opacity:0}}
+@keyframes shine{40%,100%{left:120%}}
+@keyframes bump{50%{transform:scale(1.18)}}
+@keyframes sheet{from{transform:translateY(100%)}}
+@media(min-width:820px){.hero{grid-template-columns:1fr 1fr;text-align:left;padding:60px 0}.acts{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><img src="logo.jpg" alt="Pizza House logotipi"><b>PIZZA<i>HOUSE</i></b></a>
+  <a class="btn" href="tel:+998915452630">📞 Buyurtma</a>
+</header>
+<div class="hero">
+  <div>
+    <h1>Har bir luqmada<span>alohida ta’m!</span></h1>
+    <p>Pizza, burger, shaurma va salatlar — barchasi bir joyda.</p>
+    <div class="acts"><a class="btn" href="#pizza">Menyuni ko‘rish ↓</a><a class="btn ghost" href="tel:+998915452630">+998 91 545 26 30</a></div>
+  </div>
+  <div class="stage">
+    <img src="hero.webp" alt="Go‘shtli pizza">
+    <i class="steam" style="left:30%"></i><i class="steam" style="left:50%;animation-delay:1.7s"></i><i class="steam" style="left:62%;animation-delay:3.2s"></i>
+    <span class="float" style="left:0;top:8%">🌿</span><span class="float" style="right:0;top:16%;animation-delay:1s">🍅</span><span class="float" style="left:4%;bottom:6%;animation-delay:2s">🍄</span>
+  </div>
+</div>
+</div>
+<nav><div id="nav"><a href="#pizza">🍕 Pizza</a><a href="#burger">🍔 Burger</a><a href="#shaurma">🌯 Shaurma</a><a href="#salat">🥗 Salatlar</a></div></nav>
+<main class="wrap">
+<section id="pizza"><h2>Pizza</h2><div class="grid"></div></section>
+<section id="burger"><h2>Burger</h2><div class="grid tiles"></div></section>
+<section id="shaurma"><h2>Shaurma</h2><h3>🥩 GO‘SHTLI</h3><div class="grid" id="sg"></div><h3>🍗 TOVUQLI</h3><div class="grid" id="st"></div></section>
+<section id="salat"><h2>Salatlar</h2><div class="grid tiles"></div></section>
+</main>
+<footer><div class="wrap">
+  <h2>Aloqa</h2>
+  <p>Buyurtma uchun qo‘ng‘iroq qiling</p>
+  <div class="acts"><a class="btn" href="tel:+998915452630">📞 +998 91 545 26 30</a><a class="btn ghost" href="https://www.instagram.com/pizza.houseuz" target="_blank" rel="noopener">📷 @pizza.houseuz</a></div>
+  <p>© 2026 Pizza House</p>
+</div></footer>
+<button class="btn" id="bar"><span>🛒 <b id="cnt"></b> ta</span><span>Buyurtmani ko‘rish</span><span id="sum"></span></button>
+<dialog id="cart">
+  <div class="buy"><b>Buyurtmangiz</b><button id="close" aria-label="Yopish">✕</button></div>
+  <div id="list"></div>
+  <div class="total"><span>Jami</span><span id="total"></span></div>
+  <a class="btn" href="tel:+998915452630">📞 Qo‘ng‘iroq qilib buyurtma berish</a>
+  <button class="btn ghost" id="copy">📋 Ro‘yxatni nusxalash</button>
+</dialog>
+<script>
+// ===== MENYU: narx yoki nomni shu yerda o'zgartiring (narx ming so'mda) =====
+const PIZZA=[['Pepperoni','pepperoni',[55,77,95,110]],['Margarita','margarita',[40,55,65,95],1],['Go‘shtli','goshtli',[55,70,100,140]],['Qazili','qazili_p',[55,70,100,140]],['Tovuqli','tovuqli',[55,78,95,110]],['Assorti','assorti',[60,80,100,130],1],['Qo‘ziqorinli','qoziq_p',[50,70,90,110]],['BBQ','bbq',[47,65,88,110]],['Sosiskali','sosiska',[55,77,95,110],1]];
+const BURGER=[['Classic',35,'classic'],['Chicken',33,'chicken'],['Texas',36,'texas'],['New York',37,'newyork'],['Cheese',38,'cheese'],['Istanbul',39,'istanbul'],['Qazili',42,'qazili_b'],['Mix',46,'mix'],['Big',48,'big'],['Steak',49,'steak']];
+const SG=[['Pito','pito',[30,35,40,50]],['Non','non',[30,35,40,50],1],['Lavash','lavash',[35,40,45,50]]];
+const ST=[['Pito','pito_t',[25,30,35,40]],['Non','non_t',[25,30,35,40],1],['Lavash','lavash_t',[25,30,35,40]]];
+const SALAT=[['Vinegred',50,'vinegred'],['Grecheskiy',40,'grecheskiy'],['Svejiy',40,'svejiy'],['Majnuntol',40,'majnuntol'],['Oliviya',45,'oliviya'],['Qo‘ziqorinli',40,'qoziqorin_s'],['Asia',40,'asia'],['Fransuskiy',50,'fransuskiy'],['Xe',50,'xe'],['Smak',35,'smak'],['Sezar',40,'sezar'],['Mujiskiy kapriz',50,'mujiskiy']];
+const $=s=>document.querySelector(s), money=n=>(n*1000).toLocaleString('ru-RU')+' so‘m';
+const cart={};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+function card(box,title,img,prices,labels,flip,full){
+  const el=document.createElement('article'), sized=prices.length>1; let i=0;
+  el.className='card'+(sized?' row':'');
+  el.innerHTML=`<div class="ph"><img src="${img}.jpg" alt="${full}" loading="lazy" style="object-position:${sized?(flip?'left':'right'):'center'}"></div><div class="body"><div class="name">${title}</div>${sized?`<div class="sizes">${labels.map((l,k)=>`<button class="${k?'':'on'}">${l}</button>`).join('')}</div>`:''}<div class="buy"><div class="price"></div><button class="add" aria-label="${full} qo‘shish">+</button></div></div>`;
+  if(flip&&sized) el.style.flexDirection='row-reverse';
+  const price=el.querySelector('.price'), show=()=>price.innerHTML=(prices[i]*1000).toLocaleString('ru-RU')+' <small>so‘m</small>';
+  show();
+  el.querySelectorAll('.sizes button').forEach((b,k,all)=>b.onclick=()=>{i=k;all.forEach(x=>x.classList.toggle('on',x===b));show();price.classList.remove('bump');void price.offsetWidth;price.classList.add('bump')});
+  const add=el.querySelector('.add');
+  add.onclick=()=>{const key=full+(sized?` (${labels[i]})`:'');(cart[key]??={p:prices[i],q:0}).q++;render();add.textContent='✓';add.classList.add('done');setTimeout(()=>{add.textContent='+';add.classList.remove('done')},800)};
+  box.append(el); io.observe(el);
+}
+PIZZA.forEach(([n,img,p,f])=>card($('#pizza .grid'),n+' pizza',img,p,['25 sm','30 sm','40 sm','50 sm'],f,n+' pizza'));
+BURGER.forEach(([n,p,img])=>card($('#burger .grid'),n+' burger',img,[p],[],0,n+' burger'));
+const S=['Mini','Average','Middle','Big'];
+SG.forEach(([n,img,p,f])=>card($('#sg'),n,img,p,S,f,'Go‘shtli shaurma '+n));
+ST.forEach(([n,img,p,f])=>card($('#st'),n,img,p,S,f,'Tovuqli shaurma '+n));
+SALAT.forEach(([n,p,img])=>card($('#salat .grid'),n,img,[p],[],0,n+' salati'));
+function render(){
+  const e=Object.entries(cart), n=e.reduce((a,[,v])=>a+v.q,0), t=e.reduce((a,[,v])=>a+v.q*v.p,0);
+  $('#cnt').textContent=n; $('#sum').textContent=money(t); $('#total').textContent=money(t);
+  $('#bar').classList.toggle('show',n>0); if(!n)$('#cart').close();
+  $('#list').innerHTML='';
+  e.forEach(([k,v])=>{const d=document.createElement('div');d.className='li';d.innerHTML=`<span>${k}<br><b>${money(v.p*v.q)}</b></span><button>−</button><b>${v.q}</b><button>+</button>`;
+    const [m,p]=d.querySelectorAll('button');m.onclick=()=>{if(!--v.q)delete cart[k];render()};p.onclick=()=>{v.q++;render()};$('#list').append(d)});
+}
+$('#bar').onclick=()=>$('#cart').showModal();
+$('#close').onclick=()=>$('#cart').close();
+$('#copy').onclick=async()=>{const txt=Object.entries(cart).map(([k,v])=>`${v.q} × ${k}`).join('\n')+'\nJami: '+$('#total').textContent;try{await navigator.clipboard.writeText(txt);$('#copy').textContent='✓ Nusxalandi'}catch(e){prompt('Nusxalang:',txt)}setTimeout(()=>$('#copy').textContent='📋 Ro‘yxatni nusxalash',1500)};
+const links=[...document.querySelectorAll('#nav a')];
+addEventListener('scroll',()=>{let cur;document.querySelectorAll('section').forEach(s=>{if(s.getBoundingClientRect().top<200)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>
